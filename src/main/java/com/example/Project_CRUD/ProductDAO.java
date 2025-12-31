@@ -42,6 +42,31 @@ public class ProductDAO {
         session.close();
     }
 
+    
+    public List<Product> getProductsSortedByQuantity() {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        List<Product> list = session
+                .createQuery("from Product order by quantity desc", Product.class)
+                .list();
+
+        session.close();
+        return list;
+    }
+
+    public List<Product> getProductsWithPagination(int start, int size) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        List<Product> list = session
+                .createQuery("from Product", Product.class)
+                .setFirstResult(start)
+                .setMaxResults(size)
+                .list();
+
+        session.close();
+        return list;
+    }
+
     // READ
     public Product getProductById(int id) {
         Session session = HibernateUtil.getSessionFactory().openSession();
@@ -49,6 +74,7 @@ public class ProductDAO {
         session.close();
         return p;
     }
+    
 
     // READ ALL
     public List<Product> getAllProducts() {
